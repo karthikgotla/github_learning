@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🌿 Prediction Result</h1>
+
+        <img
+            src="{{ url_for('static', filename='uploads/' + image) }}"
+            class="leaf-image"
+            alt="Leaf Image">
+
+        <h2>{{ disease }}</h2>
+
+        <div class="confidence-box">
+
+            <h3>Confidence</h3>
+
+           <div class="progress">
+
+    <div
+        class="progress-bar
+        {% if confidence >= 90 %}
+            high
+        {% elif confidence >= 70 %}
+            medium
+        {% else %}
+            low
+        {% endif %}"
+        style="width: {{ confidence }}%;">
+
+        {{ confidence }}%
+
+    </div>
+
+</div>
+
+        </div>
+
+        <br>
+
+        <h3>Severity</h3>
+
+        <p>{{ severity }}</p>
+
+        <div class="info-box">
+
+            <h3>🤒 Symptoms</h3>
+
+            <p>{{ symptoms }}</p>
+
+            <h3>💊 Treatment</h3>
+
+            <p>{{ treatment }}</p>
+
+            <h3>🛡 Prevention</h3>
+
+            <p>{{ prevention }}</p>
+
+            <h3>💡 Recommendation</h3>
+
+            <p>{{ recommendation }}</p>
+
+        </div>
+
+        <br>
+
+        <div class="info-box">
+
+            <h3>🏆 Top 3 Predictions</h3>
+
+            <table class="prediction-table">
+
+                <tr>
+
+                    <th>Disease</th>
+
+                    <th>Confidence</th>
+
+                </tr>
+
+                {% for item in top3 %}
+
+                <tr>
+
+                    <td>
+                        {{ item.class.replace("___"," ").replace("__"," ").replace("_"," ").title() }}
+                    </td>
+
+                    <td>{{ item.confidence }}%</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <a href="/">
+
+            <button>
+
+                Predict Another Image
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

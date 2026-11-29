@@ -1,0 +1,281 @@
+/* ===========================
+General
+=========================== */
+
+body{
+
+    margin:0;
+
+    padding:0;
+
+    background:#edf4ee;
+
+    font-family:Arial,Helvetica,sans-serif;
+
+}
+
+.container{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    padding:40px;
+
+}
+
+.card{
+
+    width:850px;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.15);
+
+    animation:fadeIn .8s ease;
+
+}
+
+h1{
+
+    text-align:center;
+
+    color:#2e7d32;
+
+}
+
+h2{
+
+    text-align:center;
+
+    color:#444;
+
+}
+
+.leaf-image{
+
+    display:block;
+
+    margin:auto;
+
+    width:320px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+
+}
+
+/* ===========================
+Confidence
+=========================== */
+
+.confidence-box{
+
+    margin-top:30px;
+
+}
+
+.progress{
+
+    width:100%;
+
+    height:34px;
+
+    background:#ddd;
+
+    border-radius:40px;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    height:100%;
+
+    color:white;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    line-height:34px;
+
+    transition:width 1.2s ease;
+
+}
+
+/* Green */
+
+.high{
+
+    background:linear-gradient(to right,#2ecc71,#27ae60);
+
+}
+
+/* Yellow */
+
+.medium{
+
+    background:linear-gradient(to right,#f1c40f,#f39c12);
+
+}
+
+/* Red */
+
+.low{
+
+    background:linear-gradient(to right,#e74c3c,#c0392b);
+
+}
+
+/* ===========================
+Information
+=========================== */
+
+.info-box{
+
+    margin-top:25px;
+
+    background:#f8f8f8;
+
+    padding:20px;
+
+    border-radius:12px;
+
+}
+
+.info-box h3{
+
+    color:#2e7d32;
+
+}
+
+/* ===========================
+Prediction Table
+=========================== */
+
+.prediction-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.prediction-table th{
+
+    background:#2e7d32;
+
+    color:white;
+
+    padding:12px;
+
+}
+
+.prediction-table td{
+
+    padding:12px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+.prediction-table tr:nth-child(even){
+
+    background:#f5f5f5;
+
+}
+
+.prediction-table tr:hover{
+
+    background:#e8f5e9;
+
+}
+
+/* ===========================
+Buttons
+=========================== */
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    background:#2e7d32;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#1b5e20;
+
+    transform:scale(1.02);
+
+}
+
+/* ===========================
+Animation
+=========================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+Responsive
+=========================== */
+
+@media(max-width:768px){
+
+.card{
+
+    width:95%;
+
+    padding:20px;
+
+}
+
+.leaf-image{
+
+    width:100%;
+
+}
+
+}
